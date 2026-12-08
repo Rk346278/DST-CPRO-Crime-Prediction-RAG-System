@@ -1,0 +1,9 @@
+{
+  "dataset": "Chicago",
+  "optimized_total_distance_km": 109.00914288592118,
+  "baseline_total_distance_km": 56.199348207318444,
+  "distance_difference_km": 52.809794678602735,
+  "optimized_priority_serviced": 315.00405,
+  "baseline_priority_serviced": 245.0023,
+  "priority_improvement_percentage": 28.571874631381018
+}

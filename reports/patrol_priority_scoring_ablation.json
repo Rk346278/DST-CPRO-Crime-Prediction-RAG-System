@@ -1,0 +1,190 @@
+{
+  "experiment": "Patrol Allocation Priority-Scoring Ablation",
+  "weights": {
+    "alpha": 0.4,
+    "beta": 0.4,
+    "gamma": 0.2
+  },
+  "comparison": {
+    "Baseline_Without_Priority_Scoring": {
+      "strategy": "Distance-Oriented Greedy Selection (lambda = 0.0)",
+      "total_route_distance_km": 56.1993,
+      "total_priority_covered": 290.0018,
+      "high_critical_covered": 1,
+      "priority_per_km": 5.1602,
+      "selected_patrol_locations": [
+        {
+          "station": "North",
+          "hotspot_id": "CHICAGO-HS-0021",
+          "lat": 41.9609,
+          "lon": -87.6364,
+          "risk_level": "LOW",
+          "priority": 34.0,
+          "distance_km": 4.43
+        },
+        {
+          "station": "Central",
+          "hotspot_id": "CHICAGO-HS-0000",
+          "lat": 41.8474,
+          "lon": -87.6668,
+          "risk_level": "HIGH",
+          "priority": 40.0,
+          "distance_km": 3.19
+        },
+        {
+          "station": "South",
+          "hotspot_id": "CHICAGO-HS-0030",
+          "lat": 41.713,
+          "lon": -87.5921,
+          "risk_level": "LOW",
+          "priority": 28.4,
+          "distance_km": 3.73
+        },
+        {
+          "station": "North",
+          "hotspot_id": "CHICAGO-HS-0040",
+          "lat": 41.9884,
+          "lon": -87.7417,
+          "risk_level": "LOW",
+          "priority": 26.0,
+          "distance_km": 9.39
+        },
+        {
+          "station": "Central",
+          "hotspot_id": "CHICAGO-HS-0019",
+          "lat": 41.8299,
+          "lon": -87.7242,
+          "risk_level": "LOW",
+          "priority": 28.4,
+          "distance_km": 6.39
+        },
+        {
+          "station": "South",
+          "hotspot_id": "CHICAGO-HS-0038",
+          "lat": 41.7049,
+          "lon": -87.5942,
+          "risk_level": "LOW",
+          "priority": 29.2,
+          "distance_km": 3.9
+        },
+        {
+          "station": "North",
+          "hotspot_id": "CHICAGO-HS-0032",
+          "lat": 41.9921,
+          "lon": -87.7486,
+          "risk_level": "LOW",
+          "priority": 36.8,
+          "distance_km": 10.1
+        },
+        {
+          "station": "Central",
+          "hotspot_id": "CHICAGO-HS-0023",
+          "lat": 41.8927,
+          "lon": -87.6038,
+          "risk_level": "LOW",
+          "priority": 27.2,
+          "distance_km": 10.63
+        },
+        {
+          "station": "South",
+          "hotspot_id": "CHICAGO-HS-0011",
+          "lat": 41.7077,
+          "lon": -87.5809,
+          "risk_level": "LOW",
+          "priority": 40.0,
+          "distance_km": 4.44
+        }
+      ]
+    },
+    "Full_DST_CPRO": {
+      "strategy": "Priority-Oriented Allocation (lambda = 0.9, alpha=0.4, beta=0.4, gamma=0.2)",
+      "total_route_distance_km": 109.0091,
+      "total_priority_covered": 360.0032,
+      "high_critical_covered": 1,
+      "priority_per_km": 3.3025,
+      "selected_patrol_locations": [
+        {
+          "station": "North",
+          "hotspot_id": "CHICAGO-HS-0000",
+          "lat": 41.8474,
+          "lon": -87.6668,
+          "risk_level": "HIGH",
+          "priority": 40.0,
+          "distance_km": 12.92
+        },
+        {
+          "station": "Central",
+          "hotspot_id": "CHICAGO-HS-0026",
+          "lat": 41.78,
+          "lon": -87.5768,
+          "risk_level": "LOW",
+          "priority": 40.0,
+          "distance_km": 10.99
+        },
+        {
+          "station": "South",
+          "hotspot_id": "CHICAGO-HS-0011",
+          "lat": 41.7077,
+          "lon": -87.5809,
+          "risk_level": "LOW",
+          "priority": 40.0,
+          "distance_km": 4.44
+        },
+        {
+          "station": "North",
+          "hotspot_id": "CHICAGO-HS-0025",
+          "lat": 41.964,
+          "lon": -87.838,
+          "risk_level": "LOW",
+          "priority": 40.0,
+          "distance_km": 14.53
+        },
+        {
+          "station": "Central",
+          "hotspot_id": "CHICAGO-HS-0009",
+          "lat": 41.8673,
+          "lon": -87.7706,
+          "risk_level": "LOW",
+          "priority": 40.0,
+          "distance_km": 14.36
+        },
+        {
+          "station": "South",
+          "hotspot_id": "CHICAGO-HS-0008",
+          "lat": 41.6559,
+          "lon": -87.605,
+          "risk_level": "MEDIUM",
+          "priority": 40.0,
+          "distance_km": 8.5
+        },
+        {
+          "station": "North",
+          "hotspot_id": "CHICAGO-HS-0007",
+          "lat": 41.9885,
+          "lon": -87.8102,
+          "risk_level": "LOW",
+          "priority": 40.0,
+          "distance_km": 15.06
+        },
+        {
+          "station": "Central",
+          "hotspot_id": "CHICAGO-HS-0001",
+          "lat": 41.6945,
+          "lon": -87.7042,
+          "risk_level": "LOW",
+          "priority": 40.0,
+          "distance_km": 19.31
+        },
+        {
+          "station": "South",
+          "hotspot_id": "CHICAGO-HS-0005",
+          "lat": 41.7024,
+          "lon": -87.5355,
+          "risk_level": "LOW",
+          "priority": 40.0,
+          "distance_km": 8.88
+        }
+      ]
+    }
+  }
+}

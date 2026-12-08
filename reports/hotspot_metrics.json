@@ -1,0 +1,7 @@
+{
+  "evaluation_type": "Spatial Drift (Month N-1 predictions vs Month N reality)",
+  "top_k_evaluated": 9,
+  "hotspots_within_1km": 3,
+  "intersection_percentage": 33.33333333333333,
+  "average_spatial_error_km": 1.5412181530751194
+}

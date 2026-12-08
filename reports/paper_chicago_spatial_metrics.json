@@ -1,0 +1,7 @@
+{
+  "dataset": "Chicago (Month N-1 vs Month N)",
+  "top_k_evaluated": 20,
+  "hotspots_within_2km": 17,
+  "intersection_percentage": 85.0,
+  "average_spatial_error_km": 0.8546004600514612
+}

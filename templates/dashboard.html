@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block extra_head %}
+<style>
+    .sidebar-form {
+        border-radius: 0.5rem;
+    }
+
+    .map-container {
+        border-radius: 0.5rem;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .map-container iframe,
+    .map-container .folium-map {
+        width: 100%;
+        min-height: 480px;
+    }
+
+    .legend-dot {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        margin-right: 6px;
+        vertical-align: middle;
+    }
+
+    .stat-card {
+        border-radius: 0.5rem;
+        padding: 1rem;
+        text-align: center;
+        background-color: #1e1e1e;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--dst-primary);
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: #9e9e9e;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4">
+
+    <div class="d-flex align-items-center mb-4">
+        <h2 class="fw-bold mb-0">
+            <i class="bi bi-map me-2"></i>Hotspot Dashboard
+        </h2>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Sidebar Form -->
+        <div class="col-lg-3">
+            <div class="sidebar-form p-4">
+                <h5 class="fw-bold mb-3">
+                    <i class="bi bi-sliders me-1"></i>Time Filter
+                </h5>
+                <form method="POST" action="{{ url_for('dashboard') }}">
+                    <div class="mb-3">
+                        <label for="day_of_week" class="form-label fw-semibold">
+                            Day of the Week
+                        </label>
+                        <select class="form-select" id="day_of_week" name="day_of_week">
+                            {% for day in days %}
+                            <option value="{{ day }}"
+                                {% if day == selected_day %}selected{% endif %}>
+                                {{ day }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="hour" class="form-label fw-semibold">
+                            Time of Day (Hour)
+                        </label>
+                        <input type="range" class="form-range" id="hour" name="hour"
+                               min="0" max="23" value="{{ selected_hour }}"
+                               oninput="hourLabel.textContent = String(this.value).padStart(2,'0') + ':00'">
+                        <div class="text-center fw-bold text-primary">
+                            <span id="hourLabel">{{ '%02d'|format(selected_hour) }}:00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search me-1"></i>Analyse Hotspots
+                    </button>
+                </form>
+
+                <hr class="my-4">
+
+                <!-- Risk Legend -->
+                <h6 class="fw-bold mb-2">Risk Legend</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-1">
+                        <span class="legend-dot" style="background:#dc3545;"></span>
+                        High Risk &gt; 70
+                    </li>
+                    <li class="mb-1">
+                        <span class="legend-dot" style="background:#fd7e14;"></span>
+                        Medium Risk 40–70
+                    </li>
+                    <li class="mb-1">
+                        <span class="legend-dot" style="background:#198754;"></span>
+                        Low Risk &lt; 40
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9">
+
+            <!-- Summary Stats -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-value">{{ filtered_count }}</div>
+                        <div class="stat-label">Incidents in Window</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-value">{{ hotspot_count }}</div>
+                        <div class="stat-label">Active Clusters</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-value">{{ selected_day[:3] }} {{ '%02d'|format(selected_hour) }}:00</div>
+                        <div class="stat-label">Selected Window</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Folium Map -->
+            <div class="map-container mb-4">
+                {{ map_html|safe }}
+            </div>
+
+            <!-- Top 5 High-Risk Hotspots Table -->
+            <div class="card shadow-sm">
+                <div class="card-header fw-bold">
+                    <i class="bi bi-exclamation-triangle-fill text-danger me-1"></i>
+                    Top 5 High-Risk Hotspots
+                </div>
+                <div class="card-body p-0">
+                    {% if top_hotspots %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Police Station Area</th>
+                                    <th>Latitude</th>
+                                    <th>Longitude</th>
+                                    <th>Incident Count</th>
+                                    <th>Predicted Risk Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for spot in top_hotspots %}
+                                <tr>
+                                    <td>{{ loop.index }}</td>
+                                    <td class="fw-semibold">{{ spot.police_station }}</td>
+                                    <td>{{ spot.latitude }}</td>
+                                    <td>{{ spot.longitude }}</td>
+                                    <td>{{ spot.incident_count }}</td>
+                                    <td>
+                                        {% if spot.risk_score > 70 %}
+                                        <span class="badge bg-danger">{{ '%.1f'|format(spot.risk_score) }}</span>
+                                        {% elif spot.risk_score >= 40 %}
+                                        <span class="badge bg-warning text-dark">{{ '%.1f'|format(spot.risk_score) }}</span>
+                                        {% else %}
+                                        <span class="badge bg-success">{{ '%.1f'|format(spot.risk_score) }}</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="p-4 text-center text-muted">
+                        <i class="bi bi-info-circle fs-4 d-block mb-2"></i>
+                        No hotspots detected for
+                        <strong>{{ selected_day }}</strong> at
+                        <strong>{{ '%02d'|format(selected_hour) }}:00</strong>.
+                        Try selecting a different day or hour with denser incident activity.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

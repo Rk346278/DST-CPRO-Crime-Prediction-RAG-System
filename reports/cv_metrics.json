@@ -1,0 +1,43 @@
+{
+  "dataset": "Chicago (Time-Series Split)",
+  "folds": [
+    {
+      "fold": 1,
+      "4_class_accuracy": 0.6954235477775039,
+      "4_class_f1_weighted": 0.6961453461880095,
+      "binary_accuracy": 0.874209185769452,
+      "binary_f1_weighted": 0.874190417769402
+    },
+    {
+      "fold": 2,
+      "4_class_accuracy": 0.718018240078876,
+      "4_class_f1_weighted": 0.721312048194906,
+      "binary_accuracy": 0.8856571632021472,
+      "binary_f1_weighted": 0.8855576115682565
+    },
+    {
+      "fold": 3,
+      "4_class_accuracy": 0.7271382795168844,
+      "4_class_f1_weighted": 0.7282563733744474,
+      "binary_accuracy": 0.8895461890285652,
+      "binary_f1_weighted": 0.889546109825212
+    },
+    {
+      "fold": 4,
+      "4_class_accuracy": 0.7163749897296853,
+      "4_class_f1_weighted": 0.72123261886794,
+      "binary_accuracy": 0.8844795004518938,
+      "binary_f1_weighted": 0.8844546399818694
+    },
+    {
+      "fold": 5,
+      "4_class_accuracy": 0.7072275627858571,
+      "4_class_f1_weighted": 0.7109340604905998,
+      "binary_accuracy": 0.8821789499630268,
+      "binary_f1_weighted": 0.8821800368115128
+    }
+  ],
+  "mean_4_class_accuracy": 0.7128365239777613,
+  "mean_binary_accuracy": 0.883214197683017,
+  "mean_binary_f1": 0.8831857631912505
+}

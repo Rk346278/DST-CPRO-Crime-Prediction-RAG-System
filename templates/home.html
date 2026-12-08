@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!-- Hero Section -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">
+            <i class="bi bi-shield-fill-check me-2"></i>DST-CPRO
+        </h1>
+        <p class="lead text-body-secondary">
+            Dynamic Spatial Threat &mdash; Crime Prediction &amp; Resource Optimisation
+        </p>
+        <p class="col-lg-8 mx-auto text-secondary">
+            An intelligent spatial platform that dynamically identifies high-risk zones
+            to assist in adaptive law enforcement deployment.
+        </p>
+    </div>
+
+    <!-- Feature Cards -->
+    <div class="row g-4 justify-content-center">
+
+        <!-- Card 1: Hotspot Dashboard -->
+        <div class="col-md-5">
+            <a href="{{ url_for('dashboard') }}" class="text-decoration-none text-reset">
+                <div class="card card-hover shadow h-100 clickable-card">
+                    <div class="card-body text-center p-5">
+                        <div class="display-4 text-primary mb-3">
+                            <i class="bi bi-geo-alt-fill"></i>
+                        </div>
+                        <h3 class="card-title fw-bold">Hotspot Dashboard</h3>
+                        <p class="card-text text-body-secondary mt-2">
+                            Explore interactive crime hotspot maps filtered by day and hour.
+                            View predicted risk scores and top high-risk zones across Bengaluru.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Card 2: Patrol Routes -->
+        <div class="col-md-5">
+            <div class="card card-hover shadow h-100 clickable-card"
+                 role="button"
+                 data-bs-toggle="modal"
+                 data-bs-target="#patrolRoutesModal"
+                 tabindex="0">
+                <div class="card-body text-center p-5">
+                    <div class="display-4 text-secondary mb-3">
+                        <i class="bi bi-signpost-split-fill"></i>
+                    </div>
+                    <h3 class="card-title fw-bold">Patrol Routes</h3>
+                    <p class="card-text text-body-secondary mt-2">
+                        Dynamic route planning and live dispatch allocation based on
+                        predicted hotspot activity across the city.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Patrol Routes Modal -->
+<div class="modal fade" id="patrolRoutesModal" tabindex="-1"
+     aria-labelledby="patrolRoutesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="patrolRoutesModalLabel">
+                    <i class="bi bi-signpost-split-fill me-2"></i>Patrol Routes
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0 text-body-secondary">
+                    This module is currently under process. It will handle dynamic route
+                    planning and live dispatch allocation.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{
+  "optimized_total_distance_km": 34.46434174743358,
+  "baseline_total_distance_km": 10.896970855935662,
+  "distance_difference_km": 23.567370891497916,
+  "optimized_priority_serviced": 105.01795,
+  "baseline_priority_serviced": 85.815,
+  "priority_improvement_percentage": 22.377148517159007
+}

@@ -1,0 +1,12 @@
+{
+  "Greedy_Baseline": {
+    "routed_distance_km": 56.199348207318444,
+    "aggregate_priority": 245.0023,
+    "coverage_count": 9
+  },
+  "Priority_Strategy": {
+    "routed_distance_km": 109.00914288592118,
+    "aggregate_priority": 315.00405,
+    "coverage_count": 9
+  }
+}

@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.pyo
+node_modules/
+dist/
+frontend/dist/
+frontend/.vite/
+.venv/
+.venv_flask/
+.venv_train/
+.DS_Store

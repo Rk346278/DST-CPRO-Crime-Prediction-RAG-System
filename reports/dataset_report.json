@@ -1,0 +1,221 @@
+{
+  "chicago": {
+    "dataset_name": "Chicago Crime (SOURCE/TRAINING)",
+    "filename": "/Users/riteshkulkarni/Desktop/xyz/Crimes_-_2025_20260805.csv",
+    "rows": 237606,
+    "columns": [
+      "ID",
+      "Case Number",
+      "Date",
+      "Block",
+      "IUCR",
+      "Primary Type",
+      "Description",
+      "Location Description",
+      "Arrest",
+      "Domestic",
+      "Beat",
+      "District",
+      "Ward",
+      "Community Area",
+      "FBI Code",
+      "X Coordinate",
+      "Y Coordinate",
+      "Year",
+      "Updated On",
+      "Latitude",
+      "Longitude",
+      "Location"
+    ],
+    "dtypes": {
+      "ID": "int64",
+      "Case Number": "str",
+      "Date": "str",
+      "Block": "str",
+      "IUCR": "str",
+      "Primary Type": "str",
+      "Description": "str",
+      "Location Description": "str",
+      "Arrest": "bool",
+      "Domestic": "bool",
+      "Beat": "int64",
+      "District": "int64",
+      "Ward": "float64",
+      "Community Area": "float64",
+      "FBI Code": "str",
+      "X Coordinate": "float64",
+      "Y Coordinate": "float64",
+      "Year": "int64",
+      "Updated On": "str",
+      "Latitude": "float64",
+      "Longitude": "float64",
+      "Location": "str"
+    },
+    "missing_values": {
+      "Location Description": 1198,
+      "Ward": 1,
+      "Community Area": 9,
+      "X Coordinate": 1581,
+      "Y Coordinate": 1581,
+      "Latitude": 1581,
+      "Longitude": 1581,
+      "Location": 1581
+    },
+    "date_column": "Date",
+    "date_range": {
+      "min": "2025-01-01 00:00:00",
+      "max": "2025-12-31 23:58:00",
+      "invalid_dates": 0
+    },
+    "coordinates": {
+      "latitude_column": "Latitude",
+      "longitude_column": "Longitude",
+      "valid_count": 236025,
+      "latitude_range": [
+        41.644589713,
+        42.022558955
+      ],
+      "longitude_range": [
+        -87.931146534,
+        -87.524529378
+      ]
+    },
+    "crime_column": "Primary Type",
+    "crime_categories_count": 31,
+    "top_crime_categories": {
+      "THEFT": 55171,
+      "BATTERY": 42603,
+      "CRIMINAL DAMAGE": 26239,
+      "ASSAULT": 21596,
+      "MOTOR VEHICLE THEFT": 17250,
+      "OTHER OFFENSE": 16837,
+      "DECEPTIVE PRACTICE": 15233,
+      "BURGLARY": 9741,
+      "NARCOTICS": 7419,
+      "ROBBERY": 5811,
+      "WEAPONS VIOLATION": 5446,
+      "CRIMINAL TRESPASS": 5325,
+      "CRIMINAL SEXUAL ASSAULT": 1678,
+      "OFFENSE INVOLVING CHILDREN": 1553,
+      "SEX OFFENSE": 1340
+    },
+    "available_features": [
+      "ID",
+      "Case Number",
+      "Date",
+      "Block",
+      "IUCR",
+      "Primary Type",
+      "Description",
+      "Location Description",
+      "Arrest",
+      "Domestic",
+      "Beat",
+      "District",
+      "Ward",
+      "Community Area",
+      "FBI Code",
+      "X Coordinate",
+      "Y Coordinate",
+      "Year",
+      "Updated On",
+      "Latitude",
+      "Longitude",
+      "Location"
+    ]
+  },
+  "bangalore": {
+    "dataset_name": "Bangalore Synthetic (TARGET/TESTING)",
+    "filename": "/Users/riteshkulkarni/Desktop/xyz/data/synthetic_bengaluru_crime.csv",
+    "rows": 10000,
+    "columns": [
+      "incident_id",
+      "timestamp",
+      "police_station",
+      "latitude",
+      "longitude",
+      "crime_type"
+    ],
+    "dtypes": {
+      "incident_id": "int64",
+      "timestamp": "str",
+      "police_station": "str",
+      "latitude": "float64",
+      "longitude": "float64",
+      "crime_type": "str"
+    },
+    "missing_values": {},
+    "date_column": "timestamp",
+    "date_range": {
+      "min": "2025-01-01 00:24:48",
+      "max": "2025-12-31 23:39:21",
+      "invalid_dates": 0
+    },
+    "coordinates": {
+      "latitude_column": "latitude",
+      "longitude_column": "longitude",
+      "valid_count": 10000,
+      "latitude_range": [
+        12.810308,
+        13.019912
+      ],
+      "longitude_range": [
+        77.556799,
+        77.785564
+      ]
+    },
+    "crime_column": "crime_type",
+    "crime_categories_count": 6,
+    "top_crime_categories": {
+      "Theft": 3473,
+      "Burglary": 2190,
+      "Assault": 1503,
+      "Vehicle Theft": 1208,
+      "Robbery": 1021,
+      "Fraud": 605
+    },
+    "available_features": [
+      "incident_id",
+      "timestamp",
+      "police_station",
+      "latitude",
+      "longitude",
+      "crime_type"
+    ]
+  },
+  "common_features": {
+    "semantic_alignment": {
+      "timestamp": {
+        "chicago_column": "Date",
+        "bangalore_column": "timestamp"
+      },
+      "latitude": {
+        "chicago_column": "Latitude",
+        "bangalore_column": "latitude"
+      },
+      "longitude": {
+        "chicago_column": "Longitude",
+        "bangalore_column": "longitude"
+      },
+      "crime_type": {
+        "chicago_column": "Primary Type",
+        "bangalore_column": "crime_type"
+      }
+    },
+    "model_ready_features": [
+      "hour_sin",
+      "hour_cos",
+      "day_of_week",
+      "month",
+      "is_weekend",
+      "crime_type_encoded",
+      "historical_crime_density"
+    ],
+    "coordinates_for_clustering_only": [
+      "latitude",
+      "longitude"
+    ],
+    "note": "Raw latitude/longitude are retained for DBSCAN clustering and mapping but excluded from tree-model feature vectors."
+  },
+  "ml_workflow": "Chicago Crime Dataset \u2192 Preprocessing \u2192 Feature Engineering \u2192 Train ML Models (XGBoost/Random Forest) \u2192 Cross-city testing on Bangalore Synthetic Dataset"
+}

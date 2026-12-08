@@ -1,0 +1,57 @@
+{
+  "overall": {
+    "N_evaluated": 220,
+    "mean_error_km": 0.41735053270838474,
+    "median_error_km": 0.06933659907265044,
+    "std_error_km": 0.779917879646409,
+    "captured_2km": 205,
+    "capture_rate_percent": 93.18181818181817
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "N_evaluated": 45,
+      "mean_error_km": 0.4865301262080938,
+      "median_error_km": 0.07684757944738646,
+      "std_error_km": 0.8797485177555314,
+      "captured_2km": 42,
+      "capture_rate_percent": 93.33333333333333
+    },
+    {
+      "fold": 2,
+      "N_evaluated": 47,
+      "mean_error_km": 0.3929904851645174,
+      "median_error_km": 0.06248851679366732,
+      "std_error_km": 0.6600897586089166,
+      "captured_2km": 45,
+      "capture_rate_percent": 95.74468085106383
+    },
+    {
+      "fold": 3,
+      "N_evaluated": 44,
+      "mean_error_km": 0.4246140178542728,
+      "median_error_km": 0.057565256032359666,
+      "std_error_km": 0.7809775653026061,
+      "captured_2km": 40,
+      "capture_rate_percent": 90.9090909090909
+    },
+    {
+      "fold": 4,
+      "N_evaluated": 42,
+      "mean_error_km": 0.524275671297906,
+      "median_error_km": 0.10575305546137503,
+      "std_error_km": 0.8878547496300995,
+      "captured_2km": 37,
+      "capture_rate_percent": 88.09523809523809
+    },
+    {
+      "fold": 5,
+      "N_evaluated": 42,
+      "mean_error_km": 0.25595508889638197,
+      "median_error_km": 0.06601522686043763,
+      "std_error_km": 0.6314837298169576,
+      "captured_2km": 41,
+      "capture_rate_percent": 97.61904761904762
+    }
+  ]
+}

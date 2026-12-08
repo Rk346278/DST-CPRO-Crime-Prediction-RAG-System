@@ -1,0 +1,169 @@
+{
+  "cross_city_disclaimer": "The model is trained using historical Chicago crime data and evaluated on a synthetic Bangalore dataset. This represents a cross-city domain-transfer experiment.",
+  "training_dataset": "Chicago Crime (Crimes_-_2025_20260805.csv)",
+  "testing_dataset": "Bangalore Synthetic (data/synthetic_bengaluru_crime.csv)",
+  "training_samples": 219079,
+  "testing_samples": 9194,
+  "feature_columns": [
+    "hour_sin",
+    "hour_cos",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "crime_type_encoded",
+    "historical_crime_density_7d",
+    "historical_crime_density_14d",
+    "historical_crime_density",
+    "historical_risk_level"
+  ],
+  "target_column": "risk_level",
+  "risk_level_definition": {
+    "method": "Quantile-based classification on 30-day forward relative crime density",
+    "quantiles_source": "Chicago training data ONLY",
+    "outcome_definition": "For each incident, the target is the share of all city incidents in the following 30 days that occur within 0.5 km. The model input is a separate trailing 30-day share, preventing target leakage.",
+    "levels": {
+      "LOW (0)": "density <= 0.0013 (\u2264 25th percentile)",
+      "MEDIUM (1)": "0.0013 < density <= 0.0022 (25th\u201350th percentile)",
+      "HIGH (2)": "0.0022 < density <= 0.0034 (50th\u201375th percentile)",
+      "CRITICAL (3)": "density > 0.0034 (> 75th percentile)"
+    },
+    "thresholds": {
+      "q25": 0.0013050243724137545,
+      "q50": 0.0021655764430761337,
+      "q75": 0.0034366196487098932
+    }
+  },
+  "density_transfer_diagnostics": {
+    "feature_definition": "Trailing 30-day relative density within 0.5 km",
+    "outcome_definition": "Following 30-day relative density within 0.5 km",
+    "normalization": "Neighbour count divided by all city incidents in the same 30-day reference window",
+    "chicago_training": {
+      "historical_density_quantiles": [
+        0.0,
+        0.001291433465667069,
+        0.0021530732046812773,
+        0.0034495568834245205,
+        0.021479712799191475
+      ],
+      "future_density_quantiles": [
+        0.0,
+        0.0013050243724137545,
+        0.0021655764430761337,
+        0.0034366196487098932,
+        0.021557889878749847
+      ],
+      "risk_level_counts": [
+        54772,
+        54775,
+        54764,
+        54768
+      ]
+    },
+    "bangalore_testing": {
+      "historical_density_quantiles": [
+        0.0,
+        0.004842615220695734,
+        0.009744214825332165,
+        0.0151869161054492,
+        0.041514042764902115
+      ],
+      "future_density_quantiles": [
+        0.0,
+        0.004938271827995777,
+        0.009840098209679127,
+        0.015209125354886055,
+        0.037082817405462265
+      ],
+      "risk_level_counts": [
+        920,
+        0,
+        514,
+        7760
+      ]
+    }
+  },
+  "real_time_inference": "Real-time prediction loads the pre-trained model and preprocessing artifacts. When the user changes inputs (hour, day, crime type), the backend computes location-agnostic features and returns a prediction without retraining.",
+  "models_saved": {
+    "xgboost": "/Users/riteshkulkarni/Desktop/xyz/models/xgboost_model.joblib",
+    "random_forest": "/Users/riteshkulkarni/Desktop/xyz/models/random_forest_model.joblib",
+    "artifacts": "/Users/riteshkulkarni/Desktop/xyz/models/preprocessing_artifacts.joblib"
+  },
+  "hotspots_saved": {
+    "chicago": "/Users/riteshkulkarni/Desktop/xyz/data/hotspots/chicago_hotspots.csv",
+    "bangalore": "/Users/riteshkulkarni/Desktop/xyz/data/hotspots/bangalore_hotspots.csv"
+  },
+  "xgboost_metrics": {
+    "model": "XGBoost",
+    "accuracy": 0.8320643898194474,
+    "precision_weighted": 0.8601532995986342,
+    "recall_weighted": 0.8320643898194474,
+    "f1_weighted": 0.8456495643326858,
+    "precision_macro": 0.41303356094045784,
+    "recall_macro": 0.4186952630252526,
+    "f1_macro": 0.415359000580656,
+    "confusion_matrix": [
+      [
+        520,
+        61,
+        138,
+        201
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        163,
+        33,
+        105,
+        213
+      ],
+      [
+        293,
+        85,
+        357,
+        7025
+      ]
+    ]
+  },
+  "random_forest_metrics": {
+    "model": "Random Forest",
+    "accuracy": 0.8369588862301501,
+    "precision_weighted": 0.8581255810673949,
+    "recall_weighted": 0.8369588862301501,
+    "f1_weighted": 0.8472741740077951,
+    "precision_macro": 0.4133272960878756,
+    "recall_macro": 0.418014182016056,
+    "f1_macro": 0.4153818983714618,
+    "confusion_matrix": [
+      [
+        513,
+        43,
+        155,
+        209
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        164,
+        18,
+        104,
+        228
+      ],
+      [
+        291,
+        77,
+        314,
+        7078
+      ]
+    ]
+  },
+  "xgboost_classification_report": "              precision    recall  f1-score   support\n\n           0       0.53      0.57      0.55       920\n           1       0.00      0.00      0.00         0\n           2       0.17      0.20      0.19       514\n           3       0.94      0.91      0.92      7760\n\n    accuracy                           0.83      9194\n   macro avg       0.41      0.42      0.42      9194\nweighted avg       0.86      0.83      0.85      9194\n",
+  "random_forest_classification_report": "              precision    recall  f1-score   support\n\n           0       0.53      0.56      0.54       920\n           1       0.00      0.00      0.00         0\n           2       0.18      0.20      0.19       514\n           3       0.94      0.91      0.93      7760\n\n    accuracy                           0.84      9194\n   macro avg       0.41      0.42      0.42      9194\nweighted avg       0.86      0.84      0.85      9194\n"
+}

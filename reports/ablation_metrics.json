@@ -1,0 +1,26 @@
+{
+  "A_Current": {
+    "alpha": 0.5,
+    "beta": 0.3,
+    "gamma": 0.2,
+    "routed_distance_km": 109.00914288592118,
+    "aggregate_priority": 315.00405,
+    "coverage_count": 9
+  },
+  "B_Balanced_RB": {
+    "alpha": 0.4,
+    "beta": 0.4,
+    "gamma": 0.2,
+    "routed_distance_km": 109.00914288592118,
+    "aggregate_priority": 360.00324,
+    "coverage_count": 9
+  },
+  "C_Risk_Heavy": {
+    "alpha": 0.6,
+    "beta": 0.2,
+    "gamma": 0.2,
+    "routed_distance_km": 109.00914288592118,
+    "aggregate_priority": 270.00486,
+    "coverage_count": 9
+  }
+}
